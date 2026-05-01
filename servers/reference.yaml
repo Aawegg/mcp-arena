@@ -1,0 +1,9 @@
+name: server-everything
+transport: stdio
+command: npx
+args: ["-y", "@modelcontextprotocol/server-everything"]
+description: |
+  The official "kitchen sink" reference server from the modelcontextprotocol
+  org. It exposes echo, add, longRunningOperation, sampleLLM, and a handful of
+  resources/prompts. Excellent smoke target because it is intentionally
+  exhaustive — every category of MCP feature is exercised.

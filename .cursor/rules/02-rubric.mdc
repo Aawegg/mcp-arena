@@ -1,0 +1,28 @@
+---
+description: Rubric is canonical
+globs: ["src/mcp_arena/rubric.py", "tests/test_rubric.py", "README.md", "src/mcp_arena/scoring.py"]
+alwaysApply: true
+---
+
+# Rubric is canonical
+
+`src/mcp_arena/rubric.py` is the single source of truth for the 0-10000 score.
+Any change to a category, weight, or sub-weight requires:
+
+1. Updating the rubric module.
+2. Updating `tests/test_rubric.py` (assertions on caps and total).
+3. Updating the rubric table in `README.md`.
+4. Updating any committed sample scorecards in `benchmarks/`.
+
+The rubric has exactly five categories whose caps must sum to 10000:
+
+| Category | Cap |
+|---|---:|
+| Schema conformance | 2000 |
+| Tool reliability | 3000 |
+| Agent task success | 3000 |
+| Hygiene | 1000 |
+| Honesty | 1000 |
+
+If you cannot satisfy this constraint, stop and surface the conflict instead
+of silently re-weighting.

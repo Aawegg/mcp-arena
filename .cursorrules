@@ -1,0 +1,15 @@
+# mcp-arena — Cursor rules (legacy single-file format)
+
+This repo benchmarks MCP servers and produces a 0-10000 scorecard. Prefer the
+rules under `.cursor/rules/`. This file exists for backward compatibility.
+
+Key invariants:
+
+1. The rubric in `src/mcp_arena/rubric.py` is the single source of truth.
+   Any change to a category, weight, or 0-10000 cap must propagate to
+   `README.md`, `tests/test_rubric.py`, and sample scorecards.
+2. Every LLM call goes through `src/mcp_arena/llm.py`. Never instantiate the
+   `google.genai` client directly elsewhere.
+3. No secrets in code, prompts, or tests. Env vars only.
+4. The sandbox boundary in `runner.py` is real, not advisory. Never benchmark
+   non-reference servers in `local` sandbox mode.

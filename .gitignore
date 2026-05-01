@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.log
+.DS_Store
+benchmarks/runs/*/repeat-*.score.json
+!benchmarks/runs/.gitkeep

@@ -1,0 +1,21 @@
+---
+description: Python conventions for mcp-arena
+globs: ["**/*.py"]
+alwaysApply: true
+---
+
+# Python conventions
+
+- Python 3.10+. Type-annotate every public function and method.
+- Format with `ruff format`. Lint with `ruff check`.
+- Use Pydantic v2 models for any structured data crossing a module boundary.
+  No untyped dicts in public APIs.
+- Prefer `pathlib.Path` over `os.path`.
+- Errors: raise specific exceptions (`ValueError`, `RuntimeError`, or
+  `McpArenaError` from `__init__.py`). Never `except: pass`.
+- Logging: `logging.getLogger(__name__)`. Never `print` from library code;
+  `print` is reserved for the CLI entrypoint and test fixtures.
+- No comments that narrate the obvious. Comments must explain intent,
+  trade-offs, or constraints the code itself cannot convey.
+- All MCP client work uses the official `mcp` SDK. We do not handcraft
+  JSON-RPC frames.

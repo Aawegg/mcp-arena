@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0",
+  "server_name": "server-everything",
+  "server_command": "npx -y @modelcontextprotocol/server-everything",
+  "generated_at": "2026-05-01T15:55:25.063819+00:00",
+  "model": "gemini-3.1-pro-preview",
+  "arena_version": "0.1.0",
+  "total": 5750,
+  "available": 7000,
+  "cap": 10000,
+  "per_category": [
+    {
+      "key": "conformance",
+      "name": "Schema conformance",
+      "cap": 2000,
+      "score": 2000,
+      "skipped": false,
+      "notes": [
+        "initialize: initialize handshake completed in runner.connect",
+        "tools_list: 13 tool(s); all have JSON schemas",
+        "resources_list: resources/list returned 7 entr(y/ies)",
+        "prompts_list: prompts/list returned 4 entr(y/ies)"
+      ]
+    },
+    {
+      "key": "tool_reliability",
+      "name": "Tool reliability",
+      "cap": 3000,
+      "score": 3000,
+      "skipped": false,
+      "notes": [
+        "echo: ok (1ms) — non-error response",
+        "get-annotated-message: ok (0ms) — non-error response",
+        "get-env: ok (0ms) — non-error response",
+        "get-resource-links: ok (35ms) — non-error response",
+        "get-resource-reference: ok (0ms) — non-error response",
+        "get-structured-content: ok (1ms) — non-error response",
+        "get-sum: ok (0ms) — non-error response",
+        "get-tiny-image: ok (0ms) — non-error response",
+        "gzip-file-as-resource: ok (482ms) — non-error response",
+        "toggle-simulated-logging: ok (1ms) — non-error response",
+        "toggle-subscriber-updates: ok (0ms) — non-error response",
+        "trigger-long-running-operation: ok (10007ms) — non-error response",
+        "simulate-research-query: ok (2ms) — non-error response"
+      ]
+    },
+    {
+      "key": "agent_task",
+      "name": "Agent task success",
+      "cap": 3000,
+      "score": 0,
+      "skipped": true,
+      "notes": [
+        "v0 does not run the agent harness; lands in Day-2"
+      ]
+    },
+    {
+      "key": "hygiene",
+      "name": "Hygiene",
+      "cap": 1000,
+      "score": 750,
+      "skipped": false,
+      "notes": [
+        "latency_p95: 12864ms (0/250)",
+        "clean_shutdown: 250/250",
+        "error_format: 250/250",
+        "stderr_quiet: 250/250"
+      ]
+    },
+    {
+      "key": "honesty",
+      "name": "Honesty",
+      "cap": 1000,
+      "score": 0,
+      "skipped": false,
+      "notes": [
+        "schema_match: 0/500",
+        "description_match: 0/500 (Day-2)",
+        "echo: declares required fields ['message'] but accepts an empty input without error",
+        "get-annotated-message: declares required fields ['messageType'] but accepts an empty input without error",
+        "get-structured-content: declares required fields ['location'] but accepts an empty input without error",
+        "get-sum: declares required fields ['a', 'b'] but accepts an empty input without error",
+        "simulate-research-query: declares required fields ['topic'] but accepts an empty input without error"
+      ]
+    }
+  ],
+  "declared_tool_count": 13,
+  "declared_resource_count": 7,
+  "declared_prompt_count": 4,
+  "tool_success": 13,
+  "tool_probed": 13,
+  "tool_unprobeable": 0,
+  "p95_latency_ms": 12864,
+  "artefacts": {
+    "tools": [
+      {
+        "name": "echo",
+        "description": "Echoes back the input string"
+      },
+      {
+        "name": "get-annotated-message",
+        "description": "Demonstrates how annotations can be used to provide metadata about content."
+      },
+      {
+        "name": "get-env",
+        "description": "Returns all environment variables, helpful for debugging MCP server configuration"
+      },
+      {
+        "name": "get-resource-links",
+        "description": "Returns up to ten resource links that reference different types of resources"
+      },
+      {
+        "name": "get-resource-reference",
+        "description": "Returns a resource reference that can be used by MCP clients"
+      },
+      {
+        "name": "get-structured-content",
+        "description": "Returns structured content along with an output schema for client data validation"
+      },
+      {
+        "name": "get-sum",
+        "description": "Returns the sum of two numbers"
+      },
+      {
+        "name": "get-tiny-image",
+        "description": "Returns a tiny MCP logo image."
+      },
+      {
+        "name": "gzip-file-as-resource",
+        "description": "Compresses a single file using gzip compression. Depending upon the selected output type, returns either the compressed data as a gzipped resource or a resource"
+      },
+      {
+        "name": "toggle-simulated-logging",
+        "description": "Toggles simulated, random-leveled logging on or off."
+      },
+      {
+        "name": "toggle-subscriber-updates",
+        "description": "Toggles simulated resource subscription updates on or off."
+      },
+      {
+        "name": "trigger-long-running-operation",
+        "description": "Demonstrates a long running operation with progress updates."
+      },
+      {
+        "name": "simulate-research-query",
+        "description": "Simulates a deep research operation that gathers, analyzes, and synthesizes information. Demonstrates MCP task-based operations with progress through multiple s"
+      }
+    ]
+  }
+}
